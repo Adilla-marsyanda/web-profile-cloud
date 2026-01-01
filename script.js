@@ -1,23 +1,17 @@
 // ================= FIREBASE =================
-import {
-  getStorage,
-  ref,
-  uploadBytes
-} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
-
+import { getStorage, ref, uploadBytes } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import {
-  getFirestore,
-  collection,
-  addDoc,
-  onSnapshot,
-  updateDoc,
-  deleteDoc,
-  doc,
-  serverTimestamp
+import { 
+  getFirestore, 
+  collection, 
+  addDoc, 
+  onSnapshot, 
+  updateDoc, 
+  doc, 
+  serverTimestamp 
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-// CONFIG (ISI DARI FIREBASE KAMU)
+// ================= CONFIG =================
 const firebaseConfig = {
   apiKey: "AIzaSyByCR8Hwo6FJjAnb82TOYm28gnftYfayBY",
   authDomain: "profil-adilla-cloud.firebaseapp.com",
@@ -31,11 +25,9 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const storage = getStorage(app);
 
+// ================= ELEMENT =================
 const taskName = document.getElementById("taskName");
-const addTaskBtn = document.getElementById("addTaskBtn");
 const taskDate = document.getElementById("taskDate");
-addTaskBtn.addEventListener("click", addTask);
-
 const noteInput = document.getElementById("noteInput");
 
 // ================= COLLECTION =================
@@ -54,9 +46,9 @@ async function addHistory(text) {
 onSnapshot(historyRef, snapshot => {
     const list = document.getElementById("historyList");
     list.innerHTML = "";
-    snapshot.docs.forEach(doc => {
+    snapshot.docs.forEach(docu => {
         const li = document.createElement("li");
-        li.textContent = doc.data().text;
+        li.textContent = docu.data().text;
         list.appendChild(li);
     });
 });
@@ -77,7 +69,7 @@ async function addTask() {
 onSnapshot(taskRef, snapshot => {
     const list = document.getElementById("taskList");
     list.innerHTML = "";
-    snapshot.docs.forEach((docu, index) => {
+    snapshot.docs.forEach(docu => {
         const t = docu.data();
         const li = document.createElement("li");
         li.innerHTML = `
@@ -94,10 +86,7 @@ async function editTask(id, name, date) {
     const newDate = prompt("Edit tanggal:", date);
 
     if (newName && newDate) {
-        await updateDoc(doc(db, "tasks", id), {
-            name: newName,
-            date: newDate
-        });
+        await updateDoc(doc(db, "tasks", id), { name: newName, date: newDate });
         addHistory(`Mengedit tugas: ${newName}`);
     }
 }
@@ -122,10 +111,6 @@ onSnapshot(noteRef, snapshot => {
     });
 });
 
-window.addTask = addTask;
-window.editTask = editTask;
-window.saveNote = saveNote;
-
 // ================= UPLOAD LAPORAN =================
 async function uploadFile() {
     const file = document.getElementById("fileInput").files[0];
@@ -136,21 +121,18 @@ async function uploadFile() {
         return;
     }
 
-    const version = Date.now(); // versi otomatis
+    const version = Date.now();
     const filePath = `files/laporan-magang/v${version}-${file.name}`;
 
     const storageRef = ref(storage, filePath);
-
-    // upload ke Firebase Storage
     await uploadBytes(storageRef, file);
 
-    // simpan metadata ke Firestore
     await addDoc(collection(db, "documents"), {
         title: "Laporan Magang",
-        version: version,
-        note: note,
+        version,
+        note,
         status: "revisi",
-        filePath: filePath,
+        filePath,
         createdAt: serverTimestamp()
     });
 
@@ -162,7 +144,8 @@ async function uploadFile() {
     alert("✅ File berhasil diupload ke cloud");
 }
 
-// supaya bisa dipanggil dari HTML
+// ================= GLOBAL =================
+window.addTask = addTask;
+window.editTask = editTask;
+window.saveNote = saveNote;
 window.uploadFile = uploadFile;
-
-

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -130,3 +131,122 @@
     <script type="module" src="script.js"></script>
 </body>
 </html>
+=======
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Pribadi - Adilla Marsyanda</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">AM.</h2>
+            <ul class="nav-menu">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#skills">Keahlian</a></li>
+                <li><a href="#portfolio">Portofolio</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-text">
+            <h1>Adilla Marsyanda</h1>
+            <h3>Mahasiswa | Web Enthusiast</h3>
+            <p>
+                Website ini merupakan profil pribadi yang dibuat sebagai
+                implementasi website berbasis cloud computing.
+            </p>
+            <a href="#contact" class="btn">Hubungi Saya</a>
+        </div>
+
+        <div class="hero-image">
+            <img src="foto.jpg" alt="Foto Profil">
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+        <h2>Tentang Saya</h2>
+        <p>
+            Saya adalah mahasiswa Program Studi XXXXX Universitas XXXXX
+            yang memiliki minat pada pengembangan website dan teknologi cloud computing.
+            Website ini dihosting menggunakan Firebase Hosting sebagai media cloud.
+        </p>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="skills">
+        <h2>Keahlian</h2>
+        <div class="skill-box">
+            <div class="skill">HTML & CSS</div>
+            <div class="skill">Dasar JavaScript</div>
+            <div class="skill">Cloud Computing (Firebase)</div>
+            <div class="skill">Jaringan Komputer</div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="portfolio">
+        <h2>Portofolio</h2>
+        <div class="portfolio-box">
+            <div class="project">Website Profil Pribadi</div>
+            <div class="project">Proyek Tugas Kuliah</div>
+            <div class="project">Coming Soon</div>
+        </div>
+    </section>
+
+    <section class="planner">
+    <h2>📅 Task & Planner</h2>
+
+    <div class="planner-container">
+        <!-- TASK -->
+        <div class="task-box">
+            <h3>Tambah Tugas</h3>
+            <input type="text" id="taskName" placeholder="Nama tugas">
+            <input type="date" id="taskDate">
+            <button onclick="addTask()">Tambah</button>
+
+            <ul id="taskList"></ul>
+        </div>
+
+        <!-- NOTES -->
+        <div class="note-box">
+            <h3>📝 Catatan</h3>
+            <textarea id="noteInput" placeholder="Tulis rencana atau catatan..."></textarea>
+            <button onclick="saveNote()">Simpan Catatan</button>
+
+            <div id="noteList"></div>
+        </div>
+    </div>
+
+    <div class="history-box">
+    <h3>📜 Riwayat Aktivitas</h3>
+    <ul id="historyList"></ul>
+    </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+        <h2>Kontak</h2>
+        <p>Email: adilla@email.com</p>
+        <p>Instagram: @adilla</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 Adilla Marsyanda</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+>>>>>>> c33956b146f26f719917d0155834087132cc3bf6
